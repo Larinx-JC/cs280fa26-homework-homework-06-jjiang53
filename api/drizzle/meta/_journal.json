@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795210113441,
+      "tag": "0000_initial_decks_and_cards",
+      "breakpoints": true
+    }
+  ]
+}

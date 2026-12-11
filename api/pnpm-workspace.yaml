@@ -1,0 +1,8 @@
+# Use a flat dependency layout for local Node.js tools.
+nodeLinker: hoisted
+
+allowBuilds:
+  # This version ships prebuilt SQLite binaries and does not need a local rebuild.
+  better-sqlite3: false
+  # esbuild's install script prepares its platform-specific executable.
+  esbuild: true
