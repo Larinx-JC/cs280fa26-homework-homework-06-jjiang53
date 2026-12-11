@@ -1,37 +1,34 @@
 import { useState } from "react";
+import { toast } from "sonner";
 import { createDeck, deleteDeck, updateDeck } from "@/data/api";
 import type { Deck } from "@/data/types";
-import {
-  $decks,
-  addDeck,
-  removeDeck,
-  replaceDeck,
-  setDecks,
-} from "@/lib/store";
-import { useToast } from "@/components/ui/use-toast";
+import { refreshDecks, setDeckPage } from "@/lib/store";
 
-/** Keep API writes and store updates together, leaving the dialogs to handle input. */
 export default function useMutationDecks() {
-  // Each dialog can disable its own Save button while its request is in flight.
   const [isPending, setIsPending] = useState(false);
-  const { toast } = useToast();
 
-  function showError(title: string, error: unknown) {
-    toast({
-      title,
-      description: error instanceof Error ? error.message : "Please try again.",
-      variant: "destructive",
-    });
+  function showError(error: unknown) {
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : "The request failed. Please try again.",
+    );
   }
 
   async function addNewDeck(title: string): Promise<boolean> {
     setIsPending(true);
+
     try {
-      // Use the server response because it contains the new deck's real ID.
-      addDeck(await createDeck(title));
+      const result = await createDeck(title);
+
+      // Newest decks appear first, so return to the first page after adding.
+      setDeckPage(1);
+      refreshDecks();
+      toast.success(result.message);
+
       return true;
     } catch (error) {
-      showError("Could not create deck", error);
+      showError(error);
       return false;
     } finally {
       setIsPending(false);
@@ -43,36 +40,38 @@ export default function useMutationDecks() {
     title: string,
   ): Promise<boolean> {
     setIsPending(true);
+
     try {
-      // Wait for persistence before showing the changed title in the list.
-      replaceDeck(await updateDeck(id, title));
+      const result = await updateDeck(id, title);
+
+      refreshDecks();
+      toast.success(result.message);
+
       return true;
     } catch (error) {
-      showError("Could not update deck", error);
+      showError(error);
       return false;
     } finally {
       setIsPending(false);
     }
   }
 
-  async function deleteDeckById(id: Deck["id"]): Promise<void> {
-    const previous = $decks.get();
-    const index = previous.findIndex((deck) => deck.id === id);
-
-    // Make the card disappear immediately, but remember where it was in case
-    // the server cannot delete it.
-    removeDeck(id);
+  async function deleteDeckById(id: Deck["id"]): Promise<boolean> {
+    setIsPending(true);
 
     try {
-      await deleteDeck(id);
+      const result = await deleteDeck(id);
+
+      // Refetch so the server supplies the new total and fills the current page.
+      refreshDecks();
+      toast.success(result.message);
+
+      return true;
     } catch (error) {
-      if (index >= 0) {
-        // Restore only this deck, preserving other changes made while we waited.
-        const current = [...$decks.get()];
-        current.splice(index, 0, previous[index]);
-        setDecks(current);
-      }
-      showError("Could not delete deck", error);
+      showError(error);
+      return false;
+    } finally {
+      setIsPending(false);
     }
   }
 

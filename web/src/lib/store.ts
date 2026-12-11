@@ -1,37 +1,39 @@
 import { atom } from "nanostores";
-import type { Deck } from "@/data/types";
+import { $router, setPaginationPage } from "./router";
+import type { Deck, PaginationMeta } from "@/data/types";
 
-/**
- * Keep the deck list in one place. Fetching and editing hooks update these atoms,
- * and every mounted deck component sees the new value right away.
- */
 export const $decks = atom<Deck[]>([]);
-export const $decksLoading = atom(true);
-// The add button is in Sidebar, while its dialog is rendered inside Feed.
+
+export const $deckMeta = atom<PaginationMeta>({
+  page: 1,
+  limit: 10,
+  totalPages: 0,
+  totalCount: 0,
+});
+
+// Changing this value tells the query hook to fetch the current page again.
+export const $deckRefresh = atom(0);
+
+// Sidebar opens the dialog, while Feed renders it.
 export const $showAddDeck = atom(false);
 
 export function setDecks(decks: Deck[]) {
   $decks.set(decks);
 }
 
-export function setDecksLoading(loading: boolean) {
-  $decksLoading.set(loading);
+export function setDeckMeta(meta: PaginationMeta) {
+  $deckMeta.set(meta);
 }
 
-export function addDeck(deck: Deck) {
-  // Put the newest deck first so it is visible without scrolling.
-  $decks.set([deck, ...$decks.get()]);
+export function setDeckPage(page: number, replace = false) {
+  // A completed homepage request should not navigate away from another page.
+  if ($router.get()?.route === "homepage") {
+    setPaginationPage(page, replace);
+  }
 }
 
-export function replaceDeck(deck: Deck) {
-  // Replace just the edited deck; the other entries keep their current values.
-  $decks.set(
-    $decks.get().map((current) => (current.id === deck.id ? deck : current)),
-  );
-}
-
-export function removeDeck(id: Deck["id"]) {
-  $decks.set($decks.get().filter((deck) => deck.id !== id));
+export function refreshDecks() {
+  $deckRefresh.set($deckRefresh.get() + 1);
 }
 
 export function setShowAddDeck(show: boolean) {

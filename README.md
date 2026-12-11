@@ -2,8 +2,6 @@
 
 This project uses the Hono API from Homework 5 and the React frontend from Homework 4 as the foundation for Homework 6.
 
-Integration and the additional Homework 6 features are in progress.
-
 ## Project Structure
 
 ```text

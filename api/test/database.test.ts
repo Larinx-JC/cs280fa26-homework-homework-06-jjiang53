@@ -45,7 +45,7 @@ test("migrations and seed persist data and can run repeatedly without erasing ot
                         .prepare("SELECT count(*) AS total FROM decks")
                         .get() as { total: number }
                 ).total,
-                3,
+                15,
             );
             assert.equal(
                 (
@@ -53,7 +53,7 @@ test("migrations and seed persist data and can run repeatedly without erasing ot
                         .prepare("SELECT count(*) AS total FROM cards")
                         .get() as { total: number }
                 ).total,
-                8,
+                168,
             );
             assert.equal(
                 (
@@ -63,7 +63,7 @@ test("migrations and seed persist data and can run repeatedly without erasing ot
                         )
                         .get() as { total: number }
                 ).total,
-                1,
+                2,
             );
             first.pragma("foreign_keys = ON");
             assert.throws(
@@ -97,7 +97,7 @@ test("migrations and seed persist data and can run repeatedly without erasing ot
                         .prepare("SELECT count(*) AS total FROM decks")
                         .get() as { total: number }
                 ).total,
-                4,
+                16,
             );
             assert.equal(
                 (
@@ -105,7 +105,7 @@ test("migrations and seed persist data and can run repeatedly without erasing ot
                         .prepare("SELECT count(*) AS total FROM cards")
                         .get() as { total: number }
                 ).total,
-                8,
+                168,
             );
             assert.ok(
                 reopened

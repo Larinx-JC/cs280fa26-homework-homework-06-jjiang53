@@ -1,15 +1,26 @@
+import { openPage } from "@nanostores/router";
 import { Button } from "@/components/ui/button";
+import { $router } from "@/lib/router";
 
-const Header = () => {
+export default function Header({
+  deckTitle,
+}: {
+  deckTitle?: string;
+}) {
   return (
-    <div className="flex justify-center gap-3 p-1 border-b">
-      <Button variant={"link"}>Decks</Button>
-      {/* There are no individual flashcards to browse yet. */}
-      <Button variant={"link"} disabled={true}>
-        Cards
+    <header className="flex items-center justify-center gap-3 border-b p-2">
+      <Button
+        variant="link"
+        onClick={() => openPage($router, "homepage")}
+      >
+        Decks
       </Button>
-    </div>
-  );
-};
 
-export default Header;
+      {deckTitle && (
+        <h1 className="min-w-0 break-words text-sm font-semibold">
+          {deckTitle}
+        </h1>
+      )}
+    </header>
+  );
+}

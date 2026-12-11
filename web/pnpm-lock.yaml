@@ -11,6 +11,9 @@ importers:
       '@nanostores/react':
         specifier: ^2.0.1
         version: 2.0.1(nanostores@1.5.5)(react@19.3.1)
+      '@nanostores/router':
+        specifier: ^2.0.1
+        version: 2.0.1(nanostores@1.5.5)
       '@radix-ui/react-alert-dialog':
         specifier: ^1.2.1
         version: 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -142,6 +145,12 @@ packages:
     peerDependencies:
       nanostores: ^1.2.0
       react: '>=18.0.0'
+
+  '@nanostores/router@2.0.1':
+    resolution: {integrity: sha512-OgYflhN6ld/USo4wNAQyb2qMDlxWNtJjQf7cQf1BQG5XZaWOq+wn0gHnWajYKW2Ny6lKQ1ElKDSsHo4BAIZ/bw==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
+    peerDependencies:
+      nanostores: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^1.0.0
 
   '@oxc-project/types@0.155.0':
     resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
@@ -1302,6 +1311,10 @@ snapshots:
     dependencies:
       nanostores: 1.5.5
       react: 19.3.1
+
+  '@nanostores/router@2.0.1(nanostores@1.5.5)':
+    dependencies:
+      nanostores: 1.5.5
 
   '@oxc-project/types@0.155.0': {}
 

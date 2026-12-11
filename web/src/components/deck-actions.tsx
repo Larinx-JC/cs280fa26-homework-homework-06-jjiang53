@@ -10,11 +10,17 @@ import {
 import type { Deck } from "@/data/types";
 import useMutationDecks from "@/hooks/use-mutation-decks";
 import EditDeckDialog from "./edit-deck-dialog";
+import DeleteConfirmDialog from "./delete-confirm-dialog";
 
-export default function DeckActions({ deck }: { deck: Deck }) {
-  // Keeping this state beside the deck ensures Edit opens the right dialog.
+export default function DeckActions({
+  deck,
+}: {
+  deck: Deck;
+}) {
   const [editOpen, setEditOpen] = useState(false);
-  const { deleteDeckById } = useMutationDecks();
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const { deleteDeckById, isPending } =
+    useMutationDecks();
 
   return (
     <>
@@ -31,20 +37,35 @@ export default function DeckActions({ deck }: { deck: Deck }) {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onSelect={() => setEditOpen(true)}>
+          <DropdownMenuItem
+            onSelect={() => setEditOpen(true)}
+          >
             Edit
           </DropdownMenuItem>
-          {/* The mutation hook removes the deck from view and handles API errors. */}
+
           <DropdownMenuItem
             className="text-destructive"
-            onSelect={() => void deleteDeckById(deck.id)}
+            onSelect={() => setDeleteOpen(true)}
           >
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <EditDeckDialog deck={deck} open={editOpen} onOpenChange={setEditOpen} />
+      <EditDeckDialog
+        deck={deck}
+        open={editOpen}
+        onOpenChange={setEditOpen}
+      />
+
+      <DeleteConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title={`Delete ${deck.title}?`}
+        description="This will permanently remove the deck and all its cards."
+        isPending={isPending}
+        onConfirm={() => deleteDeckById(deck.id)}
+      />
     </>
   );
 }
